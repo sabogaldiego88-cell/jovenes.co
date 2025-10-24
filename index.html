@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jovenes.co</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+</head>
+
+<body class="bg-[#ECF984] text-[#243350] font-sans">
+
+  <!-- Login -->
+  <section id="login" class="fixed inset-0 flex flex-col justify-center items-center bg-[#243350] text-white z-50">
+    <h1 class="text-3xl font-bold mb-6">Bienvenido a Jovenes.co</h1>
+    <div class="bg-white text-[#243350] p-8 rounded-2xl shadow-lg w-80 text-center">
+      <h2 class="text-xl font-semibold mb-4">Iniciar sesión</h2>
+      <input id="usuario" type="text" placeholder="Usuario" class="w-full p-2 mb-3 border rounded-lg" />
+      <input id="clave" type="password" placeholder="Contraseña" class="w-full p-2 mb-4 border rounded-lg" />
+      <button onclick="login()" class="bg-[#00C9A7] text-white w-full py-2 rounded-lg hover:bg-[#00b092]">Entrar</button>
+      <p id="mensajeError" class="text-red-600 mt-3 hidden">Usuario o contraseña incorrectos.</p>
+    </div>
+  </section>
+
+  <!-- Contenido principal -->
+  <div id="contenido" class="hidden">
+
+    <nav class="bg-[#00C9A7] p-4 text-white flex justify-between items-center shadow-md">
+      <h1 class="text-2xl font-bold">Jovenes.co</h1>
+      <button onclick="cerrarSesion()" class="bg-white text-[#00C9A7] px-4 py-2 rounded-lg hover:bg-[#DFFFEA]">Cerrar sesión</button>
+    </nav>
+
+    <section class="text-center py-12 bg-gradient-to-r from-[#00C9A7] to-[#B892FF] text-white">
+      <lottie-player 
+        src="https://assets3.lottiefiles.com/packages/lf20_7G2Lsb.json"
+        background="transparent"
+        speed="1"
+        style="width: 150px; height: 150px; margin: 0 auto;"
+        loop autoplay>
+      </lottie-player>
+      <h2 class="text-4xl font-bold mb-4">Encuentra oportunidades laborales en Colombia</h2>
+      <p class="mb-6">Unimos en un solo lugar las principales bolsas de empleo y capacitaciones gratuitas para jovenes.</p>
+      <a href="#empleos" class="bg-[#FFD799] text-[#243350] px-6 py-3 rounded-lg font-semibold hover:bg-[#FFF3B0]">Ver empleos</a>
+    </section>
+
+    <section id="empleos" class="max-w-4xl mx-auto py-12 px-6">
+      <h3 class="text-2xl font-bold mb-6 text-center">Ofertas laborales</h3>
+      <div class="grid md:grid-cols-2 gap-6">
+
+        <button onclick="abrir('https://www.computrabajo.com.co/')" class="p-6 bg-white shadow-md rounded-lg hover:bg-[#FFD799] transition">
+          <h4 class="text-xl font-semibold">Computrabajo</h4>
+          <p>Encuentra miles de vacantes en diferentes áreas.</p>
+        </button>
+
+        <button onclick="abrir('https://co.elempleo.com/co/ofertas-empleo/')" class="p-6 bg-white shadow-md rounded-lg hover:bg-[#FFD799] transition">
+          <h4 class="text-xl font-semibold">El Empleo</h4>
+          <p>Ofertas laborales en todo el país.</p>
+        </button>
+
+        <button onclick="abrir('https://www.linkedin.com/jobs/')" class="p-6 bg-white shadow-md rounded-lg hover:bg-[#FFD799] transition">
+          <h4 class="text-xl font-semibold">LinkedIn Jobs</h4>
+          <p>Conecta con empresas y crea tu red profesional.</p>
+        </button>
+
+        <button onclick="abrir('https://agenciapublicadeempleo.sena.edu.co/spe-web/spe/portal/#!/home')" class="p-6 bg-white shadow-md rounded-lg hover:bg-[#FFD799] transition">
+          <h4 class="text-xl font-semibold">Agencia Pública de Empleo SENA</h4>
+          <p>Plataforma oficial del Gobierno para empleo y formación.</p>
+        </button>
+      </div>
+    </section>
+
+    <section id="cursos" class="bg-[#B892FF] py-12 text-white">
+      <div class="max-w-4xl mx-auto px-6 text-center">
+        <h3 class="text-2xl font-bold mb-6">Capacitación gratuita</h3>
+        <p class="mb-6">Aprende habilidades digitales y blandas con estos cursos gratuitos.</p>
+        <div class="grid md:grid-cols-3 gap-6">
+
+          <button onclick="abrir('https://www.senasofiaplus.edu.co/sofia-public/')" class="p-6 bg-white rounded-lg shadow hover:bg-[#FFD799] text-[#243350] transition">
+            <h4 class="font-semibold">SENA Virtual</h4>
+          </button>
+
+          <button onclick="abrir('https://learndigital.withgoogle.com/activate')" class="p-6 bg-white rounded-lg shadow hover:bg-[#FFD799] text-[#243350] transition">
+            <h4 class="font-semibold">Google Activate</h4>
+          </button>
+
+          <button onclick="abrir('https://www.coursera.org/')" class="p-6 bg-white rounded-lg shadow hover:bg-[#FFD799] text-[#243350] transition">
+            <h4 class="font-semibold">Coursera</h4>
+          </button>
+
+        </div>
+      </div>
+    </section>
+
+    <footer class="bg-[#243350] text-white text-center py-6">
+      <p>© 2025 Jovenes.co - Proyecto academico</p>
+      <p>Hecho para impulsar el empleo juvenil en Colombia</p>
+    </footer>
+  </div>
+
+  <script>
+    function login() {
+      const usuario = document.getElementById('usuario').value.trim();
+      const clave = document.getElementById('clave').value.trim();
+      const mensajeError = document.getElementById('mensajeError');
+
+      if (usuario === 'joven' && clave === '1234') {
+        document.getElementById('login').style.display = 'none';
+        document.getElementById('contenido').classList.remove('hidden');
+      } else {
+        mensajeError.classList.remove('hidden');
+      }
+    }
+
+    function cerrarSesion() {
+      document.getElementById('contenido').classList.add('hidden');
+      document.getElementById('login').style.display = 'flex';
+      document.getElementById('usuario').value = '';
+      document.getElementById('clave').value = '';
+      document.getElementById('mensajeError').classList.add('hidden');
+    }
+
+    function abrir(url) {
+      window.open(url, '_blank');
+    }
+  </script>
+
+</body>
+</html>
